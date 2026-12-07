@@ -8,4 +8,4 @@ compatibility_date = "2026-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "sewing-club-db"
-database_id = "YOUR_D1_DATABASE_ID"
+database_id = "b4744841-2306-49ef-9ae8-6cdf1a7588d7"
