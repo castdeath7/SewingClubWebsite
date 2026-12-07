@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Officer Admin — Sewing Club at NAU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Login View -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assets/club-logo.png" alt="Sewing Club at NAU" class="brand-logo" />
+        <div>
+          <h1>Officer Admin</h1>
+          <p>Sewing Club at NAU</p>
+        </div>
+      </div>
+
+      <div id="login-mode-note" class="admin-notice hidden"></div>
+
+      <form id="login-form">
+        <div class="form-field">
+          <label class="form-label" for="admin-password">Admin Password</label>
+          <input type="password" id="admin-password" class="form-input" placeholder="Enter officer password" required autocomplete="current-password" />
+        </div>
+        <p id="login-error" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Sign In</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/">← Back to public website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div class="admin-shell hidden" id="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <img src="/assets/club-logo.png" alt="SCN" class="brand-logo" style="width:42px;height:42px;" />
+        <div>
+          <div class="admin-sidebar-title">Club Admin</div>
+          <div class="admin-sidebar-sub" id="storage-mode-badge">Live Mode</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav" id="admin-nav">
+        <button type="button" class="admin-nav-btn active" data-tab="events">Events &amp; Calendar</button>
+        <button type="button" class="admin-nav-btn" data-tab="shop">Shop Items</button>
+        <button type="button" class="admin-nav-btn" data-tab="creations">Creations Gallery</button>
+        <button type="button" class="admin-nav-btn" data-tab="faq">FAQ Sections</button>
+        <button type="button" class="admin-nav-btn" data-tab="about">About &amp; Officers</button>
+        <button type="button" class="admin-nav-btn" data-tab="links">Site Links &amp; Settings</button>
+        <button type="button" class="admin-nav-btn" data-tab="inbox">
+          <span>Inbox</span>
+          <span class="inbox-pill hidden" id="inbox-count-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block">View Live Site ↗</a>
+        <button type="button" class="btn btn-sm btn-block admin-logout-btn" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2 id="admin-tab-title">Events &amp; Calendar</h2>
+          <p id="admin-tab-desc">Add, edit, or remove upcoming meetings, workshops, and markets.</p>
+        </div>
+        <div class="admin-topbar-actions">
+          <span class="unsaved-pill hidden" id="unsaved-pill">Unsaved changes</span>
+          <button type="button" class="btn btn-primary" id="save-all-btn">Save &amp; Publish</button>
+        </div>
+      </header>
+
+      <div class="admin-content" id="admin-content"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/default-data.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

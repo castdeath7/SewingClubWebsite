@@ -1,0 +1,11 @@
+name = "sewing-club-nau"
+pages_build_output_dir = "public"
+compatibility_date = "2026-01-01"
+
+# Bind your Cloudflare D1 database here after creating it in the Cloudflare Dashboard
+# (or via `npx wrangler d1 create sewing-club-db`).
+# Replace `YOUR_D1_DATABASE_ID` with the UUID Cloudflare gives you.
+[[d1_databases]]
+binding = "DB"
+database_name = "sewing-club-db"
+database_id = "YOUR_D1_DATABASE_ID"
